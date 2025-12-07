@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:viewmodels="clr-namespace:ExpenseTracker.ViewModels"
+             x:Class="ExpenseTracker.Views.ExpenseMainPage"
+             Title="ExpenseMainPage">
+
+    <ContentPage.BindingContext>
+        <viewmodels:UserViewModel />
+    </ContentPage.BindingContext>
+
+    <Grid RowDefinitions="Auto,*,Auto" Padding="20">
+
+        <!-- Заголовки -->
+        <VerticalStackLayout Grid.Row="0" Spacing="10">
+            <Label Text="{Binding Username, StringFormat='Привіт, {0} це трекер бюджету'}"
+           FontSize="24"
+           FontAttributes="Bold"
+           HorizontalOptions="Center"
+           Margin="0,0,0,20"/>
+            <Label Text="Тут буде вводитись інформація про витрати"
+           FontSize="24"
+           FontAttributes="Bold"
+           HorizontalOptions="Center"
+           Margin="0,0,0,20"/>
+        </VerticalStackLayout>
+        <!-- Основний вміст -->
+        <ScrollView Grid.Row="1">
+            <VerticalStackLayout Spacing="15">
+                <!-- Компонент для введення витрат -->
+                <Frame Padding="15" CornerRadius="10">
+                    <VerticalStackLayout Spacing="10">
+                        <Label Text="Введіть нову витрату" FontSize="18" FontAttributes="Bold"/>
+                        <Entry Placeholder="Назва витрати" Text="{Binding NewExpenseName}"/>
+                        <Entry Placeholder="Опис витрати" Text="{Binding NewExpenseDescription}"/>
+                        <Entry Placeholder="Сума витрати" Keyboard="Numeric" Text="{Binding NewExpenseAmount}"/>
+                        <Button Text="Додати витрату" Command="{Binding AddExpenseCommand}"/>
+                    </VerticalStackLayout>
+                </Frame>
+                <!-- Список витрат -->
+                <Frame Padding="15" CornerRadius="10">
+                    <VerticalStackLayout Spacing="10">
+                        <Label Text="Список витрат" FontSize="18" FontAttributes="Bold"/>
+                        <CollectionView ItemsSource="{Binding Expenses}">
+                            <CollectionView.ItemTemplate>
+                                <DataTemplate>
+                                    <HorizontalStackLayout HorizontalOptions="FillAndExpand">
+                                        <Label Text="{Binding Description}"/>
+                                        <Label Text="{Binding Amount, StringFormat='₴{0:F2}'}"/>
+                                    </HorizontalStackLayout>
+                                </DataTemplate>
+                            </CollectionView.ItemTemplate>
+                        </CollectionView>
+                    </VerticalStackLayout>
+                </Frame>
+            </VerticalStackLayout>
+        </ScrollView>
+    </Grid>
+</ContentPage>
