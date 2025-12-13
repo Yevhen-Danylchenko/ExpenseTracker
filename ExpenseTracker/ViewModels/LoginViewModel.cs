@@ -13,12 +13,14 @@ namespace ExpenseTracker.ViewModels
         [ObservableProperty]
         private string password;
 
+        // Команди
         public ICommand LoginCommand { get; }
         public ICommand OnRegisterClickedCommand { get; }
 
         public ICommand OnLoginCommand { get; }
         public LoginViewModel()
         {
+            // Ініціалізація команд
             LoginCommand = new RelayCommand(OnLogin);
             OnRegisterClickedCommand = new Command(async () =>
             {
@@ -27,9 +29,10 @@ namespace ExpenseTracker.ViewModels
             OnLoginCommand = new RelayCommand(OnLogin);
         }
 
+        // Метод для обробки входу
         private async void OnLogin()
         {
-            // Тут можна зробити перевірку email/password
+            // Перевірка email/password
             if (string.IsNullOrWhiteSpace(Email) || string.IsNullOrWhiteSpace(Password))
             {
                 await Application.Current.MainPage.DisplayAlert("Помилка", "Заповніть всі поля", "OK");
@@ -41,7 +44,7 @@ namespace ExpenseTracker.ViewModels
 
             Preferences.Set("LoggedInUserEmail", Email);
 
-            // Наприклад, перехід на головну сторінку
+            // Перехід на головну сторінку
             await Shell.Current.GoToAsync(nameof(ExpenseMainPage));
         }
     }
