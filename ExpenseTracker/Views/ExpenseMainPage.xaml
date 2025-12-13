@@ -49,6 +49,15 @@
                     </VerticalStackLayout>
                 </Frame>
 
+                <!-- Кнопка переходу на сторінку статистики -->
+                <Frame Padding="15" CornerRadius="10">
+                    <VerticalStackLayout Spacing="10">
+                        <Label Text="Статистика витрат" FontSize="18" FontAttributes="Bold"/>
+                        <Button Text="Відкрити статистику"
+                                Clicked="OnOpenStatisticsClicked"/>
+                    </VerticalStackLayout>
+                </Frame>
+
             </VerticalStackLayout>
         </ScrollView>
     </Grid>

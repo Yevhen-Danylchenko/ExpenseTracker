@@ -1,6 +1,6 @@
 ﻿namespace ExpenseTracker.Models
 {
-    public class Expenses
+    public class Expense
     {
         public int Id { get; set; }
 

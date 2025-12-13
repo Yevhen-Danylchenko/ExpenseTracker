@@ -26,6 +26,16 @@
                     </DataTemplate>
                 </CollectionView.ItemTemplate>
             </CollectionView>
+            <!-- Кнопки навігації -->
+            <Frame Padding="15" CornerRadius="10">
+                <VerticalStackLayout Spacing="10">
+                    <Button Text="Повернутися на головне вікно"
+                            Clicked="OnOpenMainClicked"/>
+                    <Button Text="Перейти до статистики"
+                            Clicked="OnOpenStatisticsClicked"/>
+                </VerticalStackLayout>
+            </Frame>
+
         </VerticalStackLayout>
     </ScrollView>
 </ContentPage>

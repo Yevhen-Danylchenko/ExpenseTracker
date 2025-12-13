@@ -27,7 +27,7 @@ namespace ExpenseTracker.ViewModels
 
         // Колекції
         [ObservableProperty] private ObservableCollection<User> users = new();
-        [ObservableProperty] private ObservableCollection<Expenses> expenses = new();
+        [ObservableProperty] private ObservableCollection<Expense> expenses = new();
 
         // Команди
         public IAsyncRelayCommand AddExpenseCommand { get; }
@@ -110,7 +110,7 @@ namespace ExpenseTracker.ViewModels
                 return;
             }
 
-            var expense = new Expenses
+            var expense = new Expense
             {
                 Title = NewExpenseTitle,
                 Category = NewExpenseCategory,

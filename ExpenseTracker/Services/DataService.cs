@@ -73,20 +73,20 @@ namespace ExpenseTracker.Services
 
         // Methods for Expenses
 
-        public async Task SaveExpensesAsync(List<Expenses> expenses)
+        public async Task SaveExpensesAsync(List<Expense> expenses)
         {
             var json = JsonSerializer.Serialize(expenses);
             await File.WriteAllTextAsync(expensesFilePath, json);
         }
 
-        public async Task<List<Expenses>> LoadExpensesAsync()
+        public async Task<List<Expense>> LoadExpensesAsync()
         {
             if (!File.Exists(expensesFilePath))
             {
-                return new List<Expenses>();
+                return new List<Expense>();
             }
             var json = await File.ReadAllTextAsync(expensesFilePath);
-            return JsonSerializer.Deserialize<List<Expenses>>(json) ?? new List<Expenses>();
+            return JsonSerializer.Deserialize<List<Expense>>(json) ?? new List<Expense>();
         }
 
         // Methods for statistics

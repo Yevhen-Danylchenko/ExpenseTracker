@@ -13,7 +13,16 @@ public partial class ExpenseListPage : ContentPage
         {
             _ = vm.LoadExpensesCommand.ExecuteAsync(null);
         }
-
-
     }
+
+    private async void OnOpenMainClicked(object sender, EventArgs e)
+    {
+        await Navigation.PushAsync(new ExpenseMainPage());
+    }
+
+    private async void OnOpenStatisticsClicked(object sender, EventArgs e)
+    {
+        await Navigation.PushAsync(new StatisticsPage());
+    }
+
 }

@@ -29,4 +29,11 @@ public partial class ExpenseMainPage : ContentPage
     {
         await Navigation.PushAsync(new ExpenseListPage());
     }
+
+    // Обробник натискання кнопки для переходу на сторінку зі статистикою витрат
+    private async void OnOpenStatisticsClicked(object sender, EventArgs e)
+    {
+        await Navigation.PushAsync(new StatisticsPage());
+    }
+
 }

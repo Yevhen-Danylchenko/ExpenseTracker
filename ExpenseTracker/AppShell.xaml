@@ -36,6 +36,22 @@
                   ContentTemplate="{DataTemplate views:LoginPage}"
                   Route="LoginPage" />
 
+    <!-- Головне меню -->
+    <ShellContent Title="Main"
+                  ContentTemplate="{DataTemplate views:ExpenseMainPage}"
+                  Route="MainPage" />
+
+    <!-- Список витрат -->
+    <ShellContent Title="Expenses"
+                  ContentTemplate="{DataTemplate views:ExpenseListPage}"
+                  Route="ExpenseListPage" />
+
+    <!-- Статистика -->
+    <ShellContent Title="Statistics"
+                  ContentTemplate="{DataTemplate views:StatisticsPage}"
+                  Route="StatisticsPage" />
+
+
 
     <Shell.FlyoutFooter>
         <Grid Padding="15">
